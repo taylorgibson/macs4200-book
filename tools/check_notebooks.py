@@ -10,13 +10,35 @@ term (and before merging changes to code cells):
 
 Each notebook runs in its own folder (so relative paths and `sys.path.insert(0,
 '../../')` work), with a non-interactive matplotlib backend. IPython magics such as
-`%matplotlib inline` are skipped. It needs the packages in requirements.txt.
+`%matplotlib inline` are skipped, and so are cells that call `input()` (they wait for
+a reader to type). A cell that runs longer than CELL_TIMEOUT seconds counts as failing. Cells that show an
+error on purpose should carry the standard `raises-exception` tag; their errors are expected.
+It needs the packages in requirements.txt.
 """
-import contextlib, io, json, os, re, sys, traceback
+import contextlib, io, json, os, re, signal, sys, traceback
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+CELL_TIMEOUT = 120
+
+
+class NeedsInput(Exception):
+    pass
+
+
+class TimedOut(Exception):
+    pass
+
+
+def no_input(*args):
+    raise NeedsInput
+
+
+def on_alarm(signum, frame):
+    raise TimedOut
+
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -31,8 +53,8 @@ def notebooks(prefix=""):
 def run(path):
     nb = json.load(open(os.path.join(ROOT, path), encoding="utf-8"))
     folder = os.path.dirname(os.path.join(ROOT, path))
-    namespace = {"__name__": "__main__"}
-    failures = []
+    namespace = {"__name__": "__main__", "input": no_input}
+    failures, skipped = [], []
     cwd = os.getcwd()
     os.chdir(folder)
     sys.path.insert(0, folder)
@@ -43,26 +65,37 @@ def run(path):
             source = "".join(cell["source"])
             source = "\n".join("pass  # " + line if line.lstrip().startswith(("%", "!")) else line
                                for line in source.split("\n"))
+            signal.signal(signal.SIGALRM, on_alarm)
+            signal.alarm(CELL_TIMEOUT)
             try:
                 with contextlib.redirect_stdout(io.StringIO()):
                     exec(compile(source, f"{path}[{index}]", "exec"), namespace)
+            except NeedsInput:
+                skipped.append(index)
+            except TimedOut:
+                failures.append((index, f"took longer than {CELL_TIMEOUT} seconds"))
             except Exception as error:
+                if "raises-exception" in cell.get("metadata", {}).get("tags", []):
+                    continue
                 failures.append((index, f"{type(error).__name__}: {error}"))
+            finally:
+                signal.alarm(0)
     finally:
         os.chdir(cwd)
         sys.path.remove(folder)
         plt.close("all")
-    return failures
+    return failures, skipped
 
 
 def main():
     prefix = sys.argv[1] if len(sys.argv) > 1 else ""
     total = 0
     for path in notebooks(prefix):
-        failures = run(path)
+        failures, skipped = run(path)
         total += len(failures)
         status = "ok" if not failures else f"{len(failures)} failing cell(s)"
-        print(f"{status:>20}  {path}")
+        note = f"  (skipped input() cells: {skipped})" if skipped else ""
+        print(f"{status:>20}  {path}{note}", flush=True)
         for index, message in failures:
             print(f"{'':>20}    cell {index}: {message[:200]}")
     print(f"\n{total} failing cell(s) in total")
