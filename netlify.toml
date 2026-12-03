@@ -1,6 +1,6 @@
 # Old Jupyter Book 1 URLs (/chapters/NN/.../page) now live at /page.
-# 301 = the page moved. 302 = an unpublished chapter intro; Netlify skips the rule automatically
-# once that page is published, because it serves an existing page before a redirect.
+# Every rule is a 301 (the page moved). Netlify serves an existing page before a redirect,
+# so a rule whose "from" path is a published page never fires.
 
 [[redirects]]
   from = "/chapters/01/introduction"
@@ -664,240 +664,185 @@
 
 [[redirects]]
   from = "/chapters/03/intro-to-jupyter"
-  to = "/opening-a-notebook"
-  status = 302
+  to = "/intro-to-jupyter"
+  status = 301
 
 [[redirects]]
   from = "/chapters/03/intro-to-jupyter.html"
-  to = "/opening-a-notebook"
-  status = 302
-
-[[redirects]]
-  from = "/intro-to-jupyter"
-  to = "/opening-a-notebook"
-  status = 302
+  to = "/intro-to-jupyter"
+  status = 301
 
 [[redirects]]
   from = "/intro-to-jupyter.html"
-  to = "/opening-a-notebook"
-  status = 302
+  to = "/intro-to-jupyter"
+  status = 301
 
 [[redirects]]
   from = "/chapters/03/2/intro-to-python"
-  to = "/mathematical-operations"
-  status = 302
+  to = "/intro-to-python"
+  status = 301
 
 [[redirects]]
   from = "/chapters/03/2/intro-to-python.html"
-  to = "/mathematical-operations"
-  status = 302
-
-[[redirects]]
-  from = "/intro-to-python"
-  to = "/mathematical-operations"
-  status = 302
+  to = "/intro-to-python"
+  status = 301
 
 [[redirects]]
   from = "/intro-to-python.html"
-  to = "/mathematical-operations"
-  status = 302
+  to = "/intro-to-python"
+  status = 301
 
 [[redirects]]
   from = "/chapters/03/3/intro-to-loops"
-  to = "/while-loops"
-  status = 302
+  to = "/intro-to-loops"
+  status = 301
 
 [[redirects]]
   from = "/chapters/03/3/intro-to-loops.html"
-  to = "/while-loops"
-  status = 302
-
-[[redirects]]
-  from = "/intro-to-loops"
-  to = "/while-loops"
-  status = 302
+  to = "/intro-to-loops"
+  status = 301
 
 [[redirects]]
   from = "/intro-to-loops.html"
-  to = "/while-loops"
-  status = 302
+  to = "/intro-to-loops"
+  status = 301
 
 [[redirects]]
   from = "/chapters/04/classical-substitution"
-  to = "/general-substitution"
-  status = 302
+  to = "/classical-substitution"
+  status = 301
 
 [[redirects]]
   from = "/chapters/04/classical-substitution.html"
-  to = "/general-substitution"
-  status = 302
-
-[[redirects]]
-  from = "/classical-substitution"
-  to = "/general-substitution"
-  status = 302
+  to = "/classical-substitution"
+  status = 301
 
 [[redirects]]
   from = "/classical-substitution.html"
-  to = "/general-substitution"
-  status = 302
+  to = "/classical-substitution"
+  status = 301
 
 [[redirects]]
   from = "/chapters/05/intro-to-intermediate-python"
-  to = "/python-shortcuts"
-  status = 302
+  to = "/intro-to-intermediate-python"
+  status = 301
 
 [[redirects]]
   from = "/chapters/05/intro-to-intermediate-python.html"
-  to = "/python-shortcuts"
-  status = 302
-
-[[redirects]]
-  from = "/intro-to-intermediate-python"
-  to = "/python-shortcuts"
-  status = 302
+  to = "/intro-to-intermediate-python"
+  status = 301
 
 [[redirects]]
   from = "/intro-to-intermediate-python.html"
-  to = "/python-shortcuts"
-  status = 302
+  to = "/intro-to-intermediate-python"
+  status = 301
 
 [[redirects]]
   from = "/chapters/06/intro-to-cryptanalysis"
-  to = "/brute-force"
-  status = 302
+  to = "/intro-to-cryptanalysis"
+  status = 301
 
 [[redirects]]
   from = "/chapters/06/intro-to-cryptanalysis.html"
-  to = "/brute-force"
-  status = 302
-
-[[redirects]]
-  from = "/intro-to-cryptanalysis"
-  to = "/brute-force"
-  status = 302
+  to = "/intro-to-cryptanalysis"
+  status = 301
 
 [[redirects]]
   from = "/intro-to-cryptanalysis.html"
-  to = "/brute-force"
-  status = 302
+  to = "/intro-to-cryptanalysis"
+  status = 301
 
 [[redirects]]
   from = "/chapters/07/intro-to-polyalphabetic"
-  to = "/tabula-recta"
-  status = 302
+  to = "/intro-to-polyalphabetic"
+  status = 301
 
 [[redirects]]
   from = "/chapters/07/intro-to-polyalphabetic.html"
-  to = "/tabula-recta"
-  status = 302
-
-[[redirects]]
-  from = "/intro-to-polyalphabetic"
-  to = "/tabula-recta"
-  status = 302
+  to = "/intro-to-polyalphabetic"
+  status = 301
 
 [[redirects]]
   from = "/intro-to-polyalphabetic.html"
-  to = "/tabula-recta"
-  status = 302
+  to = "/intro-to-polyalphabetic"
+  status = 301
 
 [[redirects]]
   from = "/chapters/08/polyalphabetic-cryptanalysis"
-  to = "/identifying-polyalphabetic"
-  status = 302
+  to = "/polyalphabetic-cryptanalysis"
+  status = 301
 
 [[redirects]]
   from = "/chapters/08/polyalphabetic-cryptanalysis.html"
-  to = "/identifying-polyalphabetic"
-  status = 302
-
-[[redirects]]
-  from = "/polyalphabetic-cryptanalysis"
-  to = "/identifying-polyalphabetic"
-  status = 302
+  to = "/polyalphabetic-cryptanalysis"
+  status = 301
 
 [[redirects]]
   from = "/polyalphabetic-cryptanalysis.html"
-  to = "/identifying-polyalphabetic"
-  status = 302
+  to = "/polyalphabetic-cryptanalysis"
+  status = 301
 
 [[redirects]]
   from = "/chapters/09/intro-to-polygraphic"
-  to = "/playfair"
-  status = 302
+  to = "/intro-to-polygraphic"
+  status = 301
 
 [[redirects]]
   from = "/chapters/09/intro-to-polygraphic.html"
-  to = "/playfair"
-  status = 302
-
-[[redirects]]
-  from = "/intro-to-polygraphic"
-  to = "/playfair"
-  status = 302
+  to = "/intro-to-polygraphic"
+  status = 301
 
 [[redirects]]
   from = "/intro-to-polygraphic.html"
-  to = "/playfair"
-  status = 302
+  to = "/intro-to-polygraphic"
+  status = 301
 
 [[redirects]]
   from = "/chapters/10/intro-to-binary"
-  to = "/positional-number-systems"
-  status = 302
+  to = "/intro-to-binary"
+  status = 301
 
 [[redirects]]
   from = "/chapters/10/intro-to-binary.html"
-  to = "/positional-number-systems"
-  status = 302
-
-[[redirects]]
-  from = "/intro-to-binary"
-  to = "/positional-number-systems"
-  status = 302
+  to = "/intro-to-binary"
+  status = 301
 
 [[redirects]]
   from = "/intro-to-binary.html"
-  to = "/positional-number-systems"
-  status = 302
+  to = "/intro-to-binary"
+  status = 301
 
 [[redirects]]
   from = "/chapters/11/intro-to-public-key"
-  to = "/kidrsa"
-  status = 302
+  to = "/intro-to-public-key"
+  status = 301
 
 [[redirects]]
   from = "/chapters/11/intro-to-public-key.html"
-  to = "/kidrsa"
-  status = 302
-
-[[redirects]]
-  from = "/intro-to-public-key"
-  to = "/kidrsa"
-  status = 302
+  to = "/intro-to-public-key"
+  status = 301
 
 [[redirects]]
   from = "/intro-to-public-key.html"
-  to = "/kidrsa"
-  status = 302
+  to = "/intro-to-public-key"
+  status = 301
 
 [[redirects]]
   from = "/chapters/12/error-dectecting-and-correcting-codes"
-  to = "/parity"
-  status = 302
+  to = "/intro-to-error-detecting-codes"
+  status = 301
 
 [[redirects]]
   from = "/chapters/12/error-dectecting-and-correcting-codes.html"
-  to = "/parity"
-  status = 302
+  to = "/intro-to-error-detecting-codes"
+  status = 301
 
 [[redirects]]
   from = "/error-dectecting-and-correcting-codes"
-  to = "/parity"
-  status = 302
+  to = "/intro-to-error-detecting-codes"
+  status = 301
 
 [[redirects]]
   from = "/error-dectecting-and-correcting-codes.html"
-  to = "/parity"
-  status = 302
+  to = "/intro-to-error-detecting-codes"
+  status = 301
