@@ -19,7 +19,6 @@ project:
         - file: chapters/01/1/warmup.ipynb
         - file: chapters/01/1/1/terminology.ipynb
         - file: chapters/01/1/2/intro-cryptanalysis.ipynb
-        - file: chapters/01/1/3/steganography.ipynb
         - file: chapters/01/1/4/formatting.ipynb
         - file: chapters/01/2/types-of-cryptography.ipynb
     - title: "Chapter 2: Transposition Ciphers"
@@ -134,9 +133,10 @@ project:
         - file: chapters/12/3/error-detecting-correcting-codes.ipynb
         - file: chapters/12/4/isbn-numbers.ipynb
         - file: chapters/12/5/hamming-7-4.ipynb
-    - title: "Appendix: Optional Ciphers"
+    - title: "Appendix: Optional Topics"
       children:
         - file: chapters/appendix/optional-ciphers.ipynb
+        - file: chapters/01/1/3/steganography.ipynb
         - file: chapters/02/3/route-cipher.ipynb
         - file: chapters/04/1/keyword-substitution.ipynb
         - file: chapters/09/bifid.ipynb
