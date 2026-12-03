@@ -1,0 +1,903 @@
+# Old Jupyter Book 1 URLs (/chapters/NN/.../page) now live at /page.
+# 301 = the page moved. 302 = an unpublished chapter intro; Netlify skips the rule automatically
+# once that page is published, because it serves an existing page before a redirect.
+
+[[redirects]]
+  from = "/chapters/01/introduction"
+  to = "/introduction"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/01/introduction.html"
+  to = "/introduction"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/01/1/warmup"
+  to = "/warmup"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/01/1/warmup.html"
+  to = "/warmup"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/01/1/1/terminology"
+  to = "/terminology"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/01/1/1/terminology.html"
+  to = "/terminology"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/01/1/2/intro-cryptanalysis"
+  to = "/intro-cryptanalysis"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/01/1/2/intro-cryptanalysis.html"
+  to = "/intro-cryptanalysis"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/01/1/3/steganography"
+  to = "/steganography"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/01/1/3/steganography.html"
+  to = "/steganography"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/01/1/4/formatting"
+  to = "/formatting"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/01/1/4/formatting.html"
+  to = "/formatting"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/01/2/types-of-cryptography"
+  to = "/types-of-cryptography"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/01/2/types-of-cryptography.html"
+  to = "/types-of-cryptography"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/02/classical-transposition"
+  to = "/classical-transposition"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/02/classical-transposition.html"
+  to = "/classical-transposition"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/02/1/reverse-cipher"
+  to = "/reverse-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/02/1/reverse-cipher.html"
+  to = "/reverse-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/02/2/railfence-cipher"
+  to = "/railfence-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/02/2/railfence-cipher.html"
+  to = "/railfence-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/02/3/route-cipher"
+  to = "/route-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/02/3/route-cipher.html"
+  to = "/route-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/02/4/atbash-cipher"
+  to = "/atbash-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/02/4/atbash-cipher.html"
+  to = "/atbash-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/1/opening-a-notebook"
+  to = "/opening-a-notebook"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/1/opening-a-notebook.html"
+  to = "/opening-a-notebook"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/2/1/mathematical-operations"
+  to = "/mathematical-operations"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/2/1/mathematical-operations.html"
+  to = "/mathematical-operations"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/2/2/data-types"
+  to = "/data-types"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/2/2/data-types.html"
+  to = "/data-types"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/2/3/variables"
+  to = "/variables"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/2/3/variables.html"
+  to = "/variables"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/2/4/string-operations"
+  to = "/string-operations"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/2/4/string-operations.html"
+  to = "/string-operations"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/2/5/comparisons"
+  to = "/comparisons"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/2/5/comparisons.html"
+  to = "/comparisons"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/2/6/conditional-statements"
+  to = "/conditional-statements"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/2/6/conditional-statements.html"
+  to = "/conditional-statements"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/2/7/programming-reverse"
+  to = "/programming-reverse"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/2/7/programming-reverse.html"
+  to = "/programming-reverse"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/3/1/while-loops"
+  to = "/while-loops"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/3/1/while-loops.html"
+  to = "/while-loops"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/3/2/for-loops"
+  to = "/for-loops"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/3/2/for-loops.html"
+  to = "/for-loops"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/4/functions"
+  to = "/functions"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/4/functions.html"
+  to = "/functions"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/5/programming-railfence"
+  to = "/programming-railfence"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/5/programming-railfence.html"
+  to = "/programming-railfence"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/04/1/general-substitution"
+  to = "/general-substitution"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/04/1/general-substitution.html"
+  to = "/general-substitution"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/04/2/caesar-cipher"
+  to = "/caesar-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/04/2/caesar-cipher.html"
+  to = "/caesar-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/04/3/modular-arithmetic"
+  to = "/modular-arithmetic"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/04/3/modular-arithmetic.html"
+  to = "/modular-arithmetic"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/04/4/caesar-revisited"
+  to = "/caesar-revisited"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/04/4/caesar-revisited.html"
+  to = "/caesar-revisited"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/04/5/multiplicative-cipher"
+  to = "/multiplicative-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/04/5/multiplicative-cipher.html"
+  to = "/multiplicative-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/04/6/affine-cipher"
+  to = "/affine-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/04/6/affine-cipher.html"
+  to = "/affine-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/05/1/python-shortcuts"
+  to = "/python-shortcuts"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/05/1/python-shortcuts.html"
+  to = "/python-shortcuts"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/05/2/lists"
+  to = "/lists"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/05/2/lists.html"
+  to = "/lists"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/05/3/file-io"
+  to = "/file-io"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/05/3/file-io.html"
+  to = "/file-io"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/05/4/programming-caesar"
+  to = "/programming-caesar"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/05/4/programming-caesar.html"
+  to = "/programming-caesar"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/05/5/modules"
+  to = "/modules"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/05/5/modules.html"
+  to = "/modules"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/06/1/brute-force"
+  to = "/brute-force"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/06/1/brute-force.html"
+  to = "/brute-force"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/06/2/frequency-analysis"
+  to = "/frequency-analysis"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/06/2/frequency-analysis.html"
+  to = "/frequency-analysis"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/06/3/solving-congruences"
+  to = "/solving-congruences"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/06/3/solving-congruences.html"
+  to = "/solving-congruences"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/06/4/chi-squared-scoring"
+  to = "/chi-squared-scoring"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/06/4/chi-squared-scoring.html"
+  to = "/chi-squared-scoring"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/07/1/tabula-recta"
+  to = "/tabula-recta"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/07/1/tabula-recta.html"
+  to = "/tabula-recta"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/07/2/trithemius-cipher"
+  to = "/trithemius-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/07/2/trithemius-cipher.html"
+  to = "/trithemius-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/07/3/vigenere-cipher"
+  to = "/vigenere-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/07/3/vigenere-cipher.html"
+  to = "/vigenere-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/07/4/autokey-cipher"
+  to = "/autokey-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/07/4/autokey-cipher.html"
+  to = "/autokey-cipher"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/08/1/identifying-polyalphabetic"
+  to = "/identifying-polyalphabetic"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/08/1/identifying-polyalphabetic.html"
+  to = "/identifying-polyalphabetic"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/08/2/cracking-trithemius"
+  to = "/cracking-trithemius"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/08/2/cracking-trithemius.html"
+  to = "/cracking-trithemius"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/08/3/kasiski-test"
+  to = "/kasiski-test"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/08/3/kasiski-test.html"
+  to = "/kasiski-test"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/08/4/find-keylength-with-IC"
+  to = "/find-keylength-with-ic"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/08/4/find-keylength-with-IC.html"
+  to = "/find-keylength-with-ic"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/08/4/find-keylength-with-ic"
+  to = "/find-keylength-with-ic"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/08/4/find-keylength-with-ic.html"
+  to = "/find-keylength-with-ic"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/08/5/determining-keyword"
+  to = "/determining-keyword"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/08/5/determining-keyword.html"
+  to = "/determining-keyword"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/09/playfair"
+  to = "/playfair"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/09/playfair.html"
+  to = "/playfair"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/09/bifid"
+  to = "/bifid"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/09/bifid.html"
+  to = "/bifid"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/09/hill"
+  to = "/hill"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/09/hill.html"
+  to = "/hill"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/10/1/positional-number-systems"
+  to = "/positional-number-systems"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/10/1/positional-number-systems.html"
+  to = "/positional-number-systems"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/10/2/text-to-binary"
+  to = "/text-to-binary"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/10/2/text-to-binary.html"
+  to = "/text-to-binary"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/10/3/binary-operations"
+  to = "/binary-operations"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/10/3/binary-operations.html"
+  to = "/binary-operations"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/10/4/lfsr"
+  to = "/lfsr"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/10/4/lfsr.html"
+  to = "/lfsr"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/10/5/lfsr-security"
+  to = "/lfsr-security"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/10/5/lfsr-security.html"
+  to = "/lfsr-security"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/10/6/lfsr-sum"
+  to = "/lfsr-sum"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/10/6/lfsr-sum.html"
+  to = "/lfsr-sum"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/11/1/kidrsa"
+  to = "/kidrsa"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/11/1/kidrsa.html"
+  to = "/kidrsa"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/11/2/cracking-kidrsa"
+  to = "/cracking-kidrsa"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/11/2/cracking-kidrsa.html"
+  to = "/cracking-kidrsa"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/11/3/rsa"
+  to = "/rsa"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/11/3/rsa.html"
+  to = "/rsa"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/12/1/parity"
+  to = "/parity"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/12/1/parity.html"
+  to = "/parity"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/12/2/hamming-distance"
+  to = "/hamming-distance"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/12/2/hamming-distance.html"
+  to = "/hamming-distance"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/12/3/error-detecting-correcting-codes"
+  to = "/error-detecting-correcting-codes"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/12/3/error-detecting-correcting-codes.html"
+  to = "/error-detecting-correcting-codes"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/12/4/isbn-numbers"
+  to = "/isbn-numbers"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/12/4/isbn-numbers.html"
+  to = "/isbn-numbers"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/12/5/hamming-7-4"
+  to = "/hamming-7-4"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/12/5/hamming-7-4.html"
+  to = "/hamming-7-4"
+  status = 301
+
+[[redirects]]
+  from = "/chapters/03/intro-to-jupyter"
+  to = "/opening-a-notebook"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/03/intro-to-jupyter.html"
+  to = "/opening-a-notebook"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-jupyter"
+  to = "/opening-a-notebook"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-jupyter.html"
+  to = "/opening-a-notebook"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/03/2/intro-to-python"
+  to = "/mathematical-operations"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/03/2/intro-to-python.html"
+  to = "/mathematical-operations"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-python"
+  to = "/mathematical-operations"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-python.html"
+  to = "/mathematical-operations"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/03/3/intro-to-loops"
+  to = "/while-loops"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/03/3/intro-to-loops.html"
+  to = "/while-loops"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-loops"
+  to = "/while-loops"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-loops.html"
+  to = "/while-loops"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/04/classical-substitution"
+  to = "/general-substitution"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/04/classical-substitution.html"
+  to = "/general-substitution"
+  status = 302
+
+[[redirects]]
+  from = "/classical-substitution"
+  to = "/general-substitution"
+  status = 302
+
+[[redirects]]
+  from = "/classical-substitution.html"
+  to = "/general-substitution"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/05/intro-to-intermediate-python"
+  to = "/python-shortcuts"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/05/intro-to-intermediate-python.html"
+  to = "/python-shortcuts"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-intermediate-python"
+  to = "/python-shortcuts"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-intermediate-python.html"
+  to = "/python-shortcuts"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/06/intro-to-cryptanalysis"
+  to = "/brute-force"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/06/intro-to-cryptanalysis.html"
+  to = "/brute-force"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-cryptanalysis"
+  to = "/brute-force"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-cryptanalysis.html"
+  to = "/brute-force"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/07/intro-to-polyalphabetic"
+  to = "/tabula-recta"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/07/intro-to-polyalphabetic.html"
+  to = "/tabula-recta"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-polyalphabetic"
+  to = "/tabula-recta"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-polyalphabetic.html"
+  to = "/tabula-recta"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/08/polyalphabetic-cryptanalysis"
+  to = "/identifying-polyalphabetic"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/08/polyalphabetic-cryptanalysis.html"
+  to = "/identifying-polyalphabetic"
+  status = 302
+
+[[redirects]]
+  from = "/polyalphabetic-cryptanalysis"
+  to = "/identifying-polyalphabetic"
+  status = 302
+
+[[redirects]]
+  from = "/polyalphabetic-cryptanalysis.html"
+  to = "/identifying-polyalphabetic"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/09/intro-to-polygraphic"
+  to = "/playfair"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/09/intro-to-polygraphic.html"
+  to = "/playfair"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-polygraphic"
+  to = "/playfair"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-polygraphic.html"
+  to = "/playfair"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/10/intro-to-binary"
+  to = "/positional-number-systems"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/10/intro-to-binary.html"
+  to = "/positional-number-systems"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-binary"
+  to = "/positional-number-systems"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-binary.html"
+  to = "/positional-number-systems"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/11/intro-to-public-key"
+  to = "/kidrsa"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/11/intro-to-public-key.html"
+  to = "/kidrsa"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-public-key"
+  to = "/kidrsa"
+  status = 302
+
+[[redirects]]
+  from = "/intro-to-public-key.html"
+  to = "/kidrsa"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/12/error-dectecting-and-correcting-codes"
+  to = "/parity"
+  status = 302
+
+[[redirects]]
+  from = "/chapters/12/error-dectecting-and-correcting-codes.html"
+  to = "/parity"
+  status = 302
+
+[[redirects]]
+  from = "/error-dectecting-and-correcting-codes"
+  to = "/parity"
+  status = 302
+
+[[redirects]]
+  from = "/error-dectecting-and-correcting-codes.html"
+  to = "/parity"
+  status = 302

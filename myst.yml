@@ -95,7 +95,7 @@ project:
         - file: chapters/11/1/kidrsa.ipynb
         - file: chapters/11/2/cracking-kidrsa.ipynb
         - file: chapters/11/3/rsa.ipynb
-    - title: "Chapter 12: Error Dectecting and Correcting"
+    - title: "Chapter 12: Error Detecting and Correcting"
       children:
         - file: chapters/12/1/parity.ipynb
         - file: chapters/12/2/hamming-distance.ipynb
