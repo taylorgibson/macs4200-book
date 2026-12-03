@@ -30,7 +30,6 @@ project:
     - title: "Chapter 3: Intro to Programming in Python"
       children:
         - file: chapters/03/intro-to-jupyter.ipynb
-        - file: chapters/03/1/opening-a-notebook.ipynb
         - file: chapters/03/2/intro-to-python.ipynb
           children:
             - file: chapters/03/2/1/mathematical-operations.ipynb

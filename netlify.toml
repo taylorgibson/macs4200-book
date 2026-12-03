@@ -124,12 +124,12 @@
 
 [[redirects]]
   from = "/chapters/03/1/opening-a-notebook"
-  to = "/opening-a-notebook"
+  to = "/intro-to-jupyter"
   status = 301
 
 [[redirects]]
   from = "/chapters/03/1/opening-a-notebook.html"
-  to = "/opening-a-notebook"
+  to = "/intro-to-jupyter"
   status = 301
 
 [[redirects]]
@@ -845,4 +845,14 @@
 [[redirects]]
   from = "/error-dectecting-and-correcting-codes.html"
   to = "/intro-to-error-detecting-codes"
+  status = 301
+
+[[redirects]]
+  from = "/opening-a-notebook"
+  to = "/intro-to-jupyter"
+  status = 301
+
+[[redirects]]
+  from = "/opening-a-notebook.html"
+  to = "/intro-to-jupyter"
   status = 301
