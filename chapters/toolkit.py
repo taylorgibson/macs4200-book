@@ -36,12 +36,15 @@ def text_clean(text, LETTERS=LETTERS, match_case=False):
 
 def text_block(text, n=5):
     """Return text split into blocks of n characters separated by spaces."""
-    blocked_text = ''
+    pieces = []
+    count = 0                      # letters (non-space characters) placed so far
     for character in text:
-        if len(blocked_text.replace(' ', '')) % n == 0 and len(blocked_text) != 0:
-            blocked_text += ' '
-        blocked_text += character
-    return blocked_text
+        if count % n == 0 and pieces:
+            pieces.append(' ')
+        pieces.append(character)
+        if character != ' ':
+            count += 1
+    return ''.join(pieces)
 
 
 # ---------------------------------------------------------------- number theory
@@ -49,7 +52,7 @@ def gcd(a, b):
     """Greatest common divisor of a and b (Euclidean algorithm)."""
     while b:
         a, b = b, a % b
-    return a
+    return abs(a)
 
 
 def egcd(a, b):
@@ -65,7 +68,7 @@ def egcd(a, b):
 
 def mod_inverse(e, n):
     """The multiplicative inverse of e mod n, or False if it doesn't exist."""
-    g, x, _ = egcd(e, n)
+    g, x, _ = egcd(e % n, n)    # reduce first so negative e (like a negative determinant) works
     if g != 1:
         return False
     return x % n
