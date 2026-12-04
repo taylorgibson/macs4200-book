@@ -20,15 +20,15 @@ def text_block(text, n=5):
 
 
 def caesar(text, key, decrypt=False, LETTERS='ABCDEFGHIJKLMNOPQRSTUVWXYZ'):
-    """Caesar cipher: ciphertext in uppercase blocks of 5, plaintext in lowercase."""
+    """Caesar cipher: ciphertext in uppercase blocks of 5, plaintext in lowercase.
+    The deciphering branch is the exercise in Programming the Caesar Cipher."""
     cleaned_text = text_clean(text, LETTERS)
     final_text = ''
-    for character in cleaned_text:
-        number = LETTERS.find(character)
-        if decrypt:
-            final_text += LETTERS[(number - key) % len(LETTERS)]
-        else:
-            final_text += LETTERS[(number + key) % len(LETTERS)]
     if decrypt:
+        # decipher code goes here
         return final_text.lower()
-    return text_block(final_text)
+    else:
+        for character in cleaned_text:
+            number = LETTERS.find(character)
+            final_text += LETTERS[(number + key) % len(LETTERS)]
+        return text_block(final_text)
