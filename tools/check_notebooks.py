@@ -13,7 +13,9 @@ Each notebook runs in its own folder (so relative paths and `sys.path.insert(0,
 `%matplotlib inline` are skipped, and so are cells that call `input()` (they wait for
 a reader to type). A cell that runs longer than CELL_TIMEOUT seconds counts as failing. Cells that show an
 error on purpose should carry the standard `raises-exception` tag; their errors are expected.
-It needs the packages in requirements.txt.
+It needs the packages in requirements.txt, and the private chapters/toolkit_solutions.py
+(the functions students write; it is git-ignored and kept outside the public repo). Without it,
+cells that call those functions fail with a NotImplementedError.
 """
 import contextlib, io, json, os, re, signal, sys, traceback
 

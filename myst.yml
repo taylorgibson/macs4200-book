@@ -19,7 +19,6 @@ project:
         - file: chapters/01/1/warmup.ipynb
         - file: chapters/01/1/1/terminology.ipynb
         - file: chapters/01/1/2/intro-cryptanalysis.ipynb
-        - file: chapters/01/1/3/steganography.ipynb
         - file: chapters/01/1/4/formatting.ipynb
         - file: chapters/01/2/types-of-cryptography.ipynb
     - title: "Chapter 2: Transposition Ciphers"
@@ -27,31 +26,39 @@ project:
         - file: chapters/02/classical-transposition.ipynb
         - file: chapters/02/1/reverse-cipher.ipynb
         - file: chapters/02/2/railfence-cipher.ipynb
-        - file: chapters/02/3/route-cipher.ipynb
+        - file: chapters/02/5/columnar-transposition.ipynb
     - title: "Chapter 3: Intro to Programming in Python"
       children:
-        - file: chapters/03/2/1/mathematical-operations.ipynb
-        - file: chapters/03/2/2/data-types.ipynb
-        - file: chapters/03/2/3/variables.ipynb
-        - file: chapters/03/2/4/string-operations.ipynb
-        - file: chapters/03/2/5/comparisons.ipynb
-        - file: chapters/03/2/6/conditional-statements.ipynb
-        - file: chapters/03/2/7/programming-reverse.ipynb
-        - file: chapters/03/3/1/while-loops.ipynb
-        - file: chapters/03/3/2/for-loops.ipynb
+        - file: chapters/03/intro-to-jupyter.ipynb
+        - file: chapters/03/2/intro-to-python.ipynb
+          children:
+            - file: chapters/03/2/1/mathematical-operations.ipynb
+            - file: chapters/03/2/2/data-types.ipynb
+            - file: chapters/03/2/3/variables.ipynb
+            - file: chapters/03/2/4/string-operations.ipynb
+            - file: chapters/03/2/5/comparisons.ipynb
+            - file: chapters/03/2/6/conditional-statements.ipynb
+            - file: chapters/03/2/7/programming-reverse.ipynb
+        - file: chapters/03/3/intro-to-loops.ipynb
+          children:
+            - file: chapters/03/3/1/while-loops.ipynb
+            - file: chapters/03/3/2/for-loops.ipynb
         - file: chapters/03/4/functions.ipynb
         - file: chapters/03/5/programming-railfence.ipynb
     - title: "Chapter 4: Substitution Ciphers"
       children:
+        - file: chapters/04/classical-substitution.ipynb
         - file: chapters/04/1/general-substitution.ipynb
         - file: chapters/04/2/caesar-cipher.ipynb
         - file: chapters/04/3/modular-arithmetic.ipynb
         - file: chapters/04/4/caesar-revisited.ipynb
         - file: chapters/04/5/multiplicative-cipher.ipynb
+        - file: chapters/04/5/euclidean-algorithm.ipynb
         - file: chapters/04/6/affine-cipher.ipynb
         - file: chapters/04/7/atbash-cipher.ipynb
     - title: "Chapter 5: Intermediate Python"
       children:
+        - file: chapters/05/intro-to-intermediate-python.ipynb
         - file: chapters/05/1/python-shortcuts.ipynb
         - file: chapters/05/2/lists.ipynb
         - file: chapters/05/3/file-io.ipynb
@@ -59,50 +66,79 @@ project:
         - file: chapters/05/5/modules.ipynb
     - title: "Chapter 6: Monoalphabetic Cryptanalysis"
       children:
+        - file: chapters/06/intro-to-cryptanalysis.ipynb
         - file: chapters/06/1/brute-force.ipynb
         - file: chapters/06/2/frequency-analysis.ipynb
         - file: chapters/06/3/solving-congruences.ipynb
         - file: chapters/06/4/chi-squared-scoring.ipynb
     - title: "Chapter 7: Polyalphabetic Ciphers"
       children:
+        - file: chapters/07/intro-to-polyalphabetic.ipynb
         - file: chapters/07/1/tabula-recta.ipynb
         - file: chapters/07/2/trithemius-cipher.ipynb
         - file: chapters/07/3/vigenere-cipher.ipynb
         - file: chapters/07/4/autokey-cipher.ipynb
+        - file: chapters/07/5/one-time-pad.ipynb
     - title: "Chapter 8: Polyalphabetic Cryptanalysis"
       children:
+        - file: chapters/08/polyalphabetic-cryptanalysis.ipynb
         - file: chapters/08/1/identifying-polyalphabetic.ipynb
         - file: chapters/08/2/cracking-trithemius.ipynb
         - file: chapters/08/3/kasiski-test.ipynb
         - file: chapters/08/4/find-keylength-with-IC.ipynb
         - file: chapters/08/5/determining-keyword.ipynb
-    - title: "Chapter 9: Intro to Polygraphic Ciphers"
+        - file: chapters/08/6/cipher-machines.ipynb
+    - title: "Chapter 9: Polygraphic Ciphers"
       children:
+        - file: chapters/09/intro-to-polygraphic.ipynb
         - file: chapters/09/playfair.ipynb
-        - file: chapters/09/bifid.ipynb
         - file: chapters/09/hill.ipynb
     - title: "Chapter 10: Binary Stream Ciphers"
       children:
+        - file: chapters/10/intro-to-binary.ipynb
         - file: chapters/10/1/positional-number-systems.ipynb
         - file: chapters/10/2/text-to-binary.ipynb
         - file: chapters/10/3/binary-operations.ipynb
+        - file: chapters/10/3/stream-ciphers.ipynb
         - file: chapters/10/4/lfsr.ipynb
         - file: chapters/10/5/lfsr-security.ipynb
         - file: chapters/10/6/lfsr-sum.ipynb
-    - title: "Chapter 11: Public Key Cryptography"
+        - file: chapters/10/7/css.ipynb
+    - title: "Chapter 11: Block Ciphers"
       children:
+        - file: chapters/block-ciphers/1/block-ciphers.ipynb
+        - file: chapters/block-ciphers/2/adfgvx.ipynb
+        - file: chapters/block-ciphers/3/babyblock.ipynb
+        - file: chapters/block-ciphers/4/simplified-aes.ipynb
+        - file: chapters/block-ciphers/5/aes.ipynb
+    - title: "Chapter 12: Public Key Cryptography"
+      children:
+        - file: chapters/11/intro-to-public-key.ipynb
+        - file: chapters/11/4/key-exchange.ipynb
+        - file: chapters/11/5/diffie-hellman.ipynb
+        - file: chapters/11/6/elgamal.ipynb
+        - file: chapters/11/7/man-in-the-middle.ipynb
         - file: chapters/11/1/kidrsa.ipynb
         - file: chapters/11/2/cracking-kidrsa.ipynb
         - file: chapters/11/3/rsa.ipynb
-    - title: "Chapter 12: Error Detecting and Correcting"
+        - file: chapters/11/8/digital-signatures.ipynb
+        - file: chapters/11/9/rsa-in-practice.ipynb
+        - file: chapters/11/10/elliptic-curves.ipynb
+    - title: "Appendix: Optional Topics"
       children:
-        - file: chapters/12/1/parity.ipynb
-        - file: chapters/12/2/hamming-distance.ipynb
-        - file: chapters/12/3/error-detecting-correcting-codes.ipynb
-        - file: chapters/12/4/isbn-numbers.ipynb
-        - file: chapters/12/5/hamming-7-4.ipynb
+        - file: chapters/appendix/optional-ciphers.ipynb
+        - file: chapters/01/1/3/steganography.ipynb
+        - file: chapters/02/3/route-cipher.ipynb
+        - file: chapters/04/1/keyword-substitution.ipynb
+        - file: chapters/09/bifid.ipynb
+        - file: chapters/12/intro-to-error-detecting-codes.ipynb
+          children:
+            - file: chapters/12/1/parity.ipynb
+            - file: chapters/12/2/hamming-distance.ipynb
+            - file: chapters/12/3/error-detecting-correcting-codes.ipynb
+            - file: chapters/12/4/isbn-numbers.ipynb
+            - file: chapters/12/5/hamming-7-4.ipynb
 
-    
 site:
   template: book-theme
   options:
