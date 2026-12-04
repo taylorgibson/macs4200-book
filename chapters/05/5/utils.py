@@ -1,22 +1,9 @@
-def text_clean(text, LETTERS='ABCDEFGHIJKLMNOPQRSTUVWXYZ', match_case=False):
-    """Return text with every character not in LETTERS removed (uppercased unless match_case)."""
-    if not match_case:
-        text = text.upper()
-    cleaned_text = ''
-    for character in text:
-        if character in LETTERS:
-            cleaned_text += character
-    return cleaned_text
+import os
+import sys
 
-
-def text_block(text, n=5):
-    """Return text split into blocks of n characters separated by spaces."""
-    blocked_text = ''
-    for character in text:
-        if len(blocked_text.replace(' ', '')) % n == 0 and len(blocked_text) != 0:
-            blocked_text += ' '
-        blocked_text += character
-    return blocked_text
+# text_clean and text_block come from this book's toolkit.py, two folders up.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from toolkit import text_clean, text_block
 
 
 def caesar(text, key, decrypt=False, LETTERS='ABCDEFGHIJKLMNOPQRSTUVWXYZ'):
