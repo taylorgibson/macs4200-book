@@ -28,7 +28,6 @@ project:
         - file: chapters/02/1/reverse-cipher.ipynb
         - file: chapters/02/2/railfence-cipher.ipynb
         - file: chapters/02/3/route-cipher.ipynb
-        - file: chapters/02/4/atbash-cipher.ipynb
     - title: "Chapter 3: Intro to Programming in Python"
       children:
         - file: chapters/03/2/1/mathematical-operations.ipynb
@@ -50,6 +49,7 @@ project:
         - file: chapters/04/4/caesar-revisited.ipynb
         - file: chapters/04/5/multiplicative-cipher.ipynb
         - file: chapters/04/6/affine-cipher.ipynb
+        - file: chapters/04/7/atbash-cipher.ipynb
     - title: "Chapter 5: Intermediate Python"
       children:
         - file: chapters/05/1/python-shortcuts.ipynb
