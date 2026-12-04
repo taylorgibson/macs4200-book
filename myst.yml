@@ -124,14 +124,6 @@ project:
         - file: chapters/11/8/digital-signatures.ipynb
         - file: chapters/11/9/rsa-in-practice.ipynb
         - file: chapters/11/10/elliptic-curves.ipynb
-    - title: "Chapter 13: Error Detecting and Correcting"
-      children:
-        - file: chapters/12/intro-to-error-detecting-codes.ipynb
-        - file: chapters/12/1/parity.ipynb
-        - file: chapters/12/2/hamming-distance.ipynb
-        - file: chapters/12/3/error-detecting-correcting-codes.ipynb
-        - file: chapters/12/4/isbn-numbers.ipynb
-        - file: chapters/12/5/hamming-7-4.ipynb
     - title: "Appendix: Optional Topics"
       children:
         - file: chapters/appendix/optional-ciphers.ipynb
@@ -139,6 +131,13 @@ project:
         - file: chapters/02/3/route-cipher.ipynb
         - file: chapters/04/1/keyword-substitution.ipynb
         - file: chapters/09/bifid.ipynb
+        - file: chapters/12/intro-to-error-detecting-codes.ipynb
+          children:
+            - file: chapters/12/1/parity.ipynb
+            - file: chapters/12/2/hamming-distance.ipynb
+            - file: chapters/12/3/error-detecting-correcting-codes.ipynb
+            - file: chapters/12/4/isbn-numbers.ipynb
+            - file: chapters/12/5/hamming-7-4.ipynb
 
 site:
   template: book-theme
