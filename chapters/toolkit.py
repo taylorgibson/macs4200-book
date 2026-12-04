@@ -7,14 +7,26 @@ conventions:
   - decrypting returns lowercase plaintext with no spaces
   - LETTERS is an optional argument, so the same function works for any alphabet
 
-This file is a reference for reading the book. If a class assignment asks you to
-write a function like one of these, write your own version.
-
 Use them in a notebook with, for example:
     import sys
     sys.path.insert(0, '../../')
-    from toolkit import text_clean, caesar
+    from toolkit import letter_frequency, xor
+
+Functions you write yourself in this course
+-------------------------------------------
+Some of the functions the book's pages use are ones that students in MA/CS 4200 write
+themselves (text_clean, caesar, affine, vigenere, rsa, ...). Their code is not in this
+public file. The pages still show what these functions return, because each page keeps
+its outputs. If you re-run a page without them, calling one raises an error that tells
+you which function to write. Write your own version and the page runs again.
+
+(For the book's author: put the private toolkit_solutions.py next to this file, or in
+the folder named by the MACS4200_SOLUTIONS environment variable, and every page runs.)
 """
+
+import os
+import sys
+from math import gcd as _gcd
 
 LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
@@ -24,39 +36,7 @@ ENGLISH_FREQUENCIES = [0.082, 0.015, 0.028, 0.043, 0.127, 0.022, 0.02, 0.061, 0.
                        0.063, 0.091, 0.028, 0.0098, 0.024, 0.0015, 0.02, 0.00074]
 
 
-# ---------------------------------------------------------------- text formatting
-def text_clean(text, LETTERS=LETTERS, match_case=False):
-    """Return text with every character not in LETTERS removed (uppercased unless match_case)."""
-    if not match_case:
-        text = text.upper()
-    clean_text = ''
-    for char in text:
-        if char in LETTERS:
-            clean_text += char
-    return clean_text
-
-
-def text_block(text, n=5):
-    """Return text split into blocks of n characters separated by spaces."""
-    pieces = []
-    count = 0                      # letters (non-space characters) placed so far
-    for character in text:
-        if count % n == 0 and pieces:
-            pieces.append(' ')
-        pieces.append(character)
-        if character != ' ':
-            count += 1
-    return ''.join(pieces)
-
-
 # ---------------------------------------------------------------- number theory
-def gcd(a, b):
-    """Greatest common divisor of a and b (Euclidean algorithm)."""
-    while b:
-        a, b = b, a % b
-    return abs(a)
-
-
 def egcd(a, b):
     """
     Extended Euclidean Algorithm. Returns (g, x, y) with g = gcd(a, b) and
@@ -80,7 +60,7 @@ def eea(k, m):
     """The multiplicative inverse of k mod m; raises ValueError if it doesn't exist."""
     inverse = mod_inverse(k, m)
     if inverse is False:
-        raise ValueError(f"Modular inverse does not exist for k = {k} and m = {m} (gcd = {gcd(k, m)}).")
+        raise ValueError(f"Modular inverse does not exist for k = {k} and m = {m} (gcd = {_gcd(k, m)}).")
     return inverse
 
 
@@ -88,137 +68,25 @@ def phi(n):
     """Euler's totient: how many integers from 1 to n share no factor with n."""
     count = 0
     for i in range(1, n + 1):
-        if gcd(i, n) == 1:
+        if _gcd(i, n) == 1:
             count += 1
     return count
 
 
-# ---------------------------------------------------------------- monoalphabetic ciphers
-def caesar(text, key, decrypt=False, LETTERS=LETTERS):
-    """Caesar (additive) cipher with shift key."""
-    cleaned_text = text_clean(text, LETTERS)
-    final_text = ''
-    for char in cleaned_text:
-        number = LETTERS.find(char)
-        if decrypt:
-            final_text += LETTERS[(number - key) % len(LETTERS)]
-        else:
-            final_text += LETTERS[(number + key) % len(LETTERS)]
-    if decrypt:
-        return final_text.lower()
-    return text_block(final_text)
-
-
-def affine(text, m_key, a_key, decrypt=False, LETTERS=LETTERS):
-    """Affine cipher C = m_key * P + a_key (mod len(LETTERS))."""
-    cleaned_text = text_clean(text, LETTERS)
-    final_text = ''
-    if decrypt:
-        m_key_inverse = eea(m_key, len(LETTERS))
-    for char in cleaned_text:
-        number = LETTERS.find(char)
-        if decrypt:
-            final_text += LETTERS[(m_key_inverse * (number - a_key)) % len(LETTERS)]
-        else:
-            final_text += LETTERS[(m_key * number + a_key) % len(LETTERS)]
-    if decrypt:
-        return final_text.lower()
-    return text_block(final_text)
-
-
-# ---------------------------------------------------------------- polyalphabetic ciphers
-def vigenere(text, keyword, decrypt=False, LETTERS=LETTERS):
-    """Vigenere cipher: shift each letter by the matching letter of the repeated keyword."""
-    cleaned_text = text_clean(text, LETTERS)
-    keyword = text_clean(keyword, LETTERS)
-    final_text = ''
-    for i in range(len(cleaned_text)):
-        number = LETTERS.find(cleaned_text[i])
-        shift = LETTERS.find(keyword[i % len(keyword)])
-        if decrypt:
-            final_text += LETTERS[(number - shift) % len(LETTERS)]
-        else:
-            final_text += LETTERS[(number + shift) % len(LETTERS)]
-    if decrypt:
-        return final_text.lower()
-    return text_block(final_text)
-
-
-def autokey(text, keyword, decrypt=False, LETTERS=LETTERS):
-    """Autokey cipher: the keyword (primer) followed by the plaintext forms the keystream."""
-    cleaned_text = text_clean(text, LETTERS)
-    keystream = text_clean(keyword, LETTERS)
-    if not decrypt:
-        keystream += cleaned_text
-    final_text = ''
-    for i in range(len(cleaned_text)):
-        number = LETTERS.find(cleaned_text[i])
-        shift = LETTERS.find(keystream[i])
-        if decrypt:
-            letter = LETTERS[(number - shift) % len(LETTERS)]
-            keystream += letter
-        else:
-            letter = LETTERS[(number + shift) % len(LETTERS)]
-        final_text += letter
-    if decrypt:
-        return final_text.lower()
-    return text_block(final_text)
-
-
-def otp_keygen(message_length, seed_value, LETTERS=LETTERS):
-    """A pseudorandom one-time pad keystream of message_length letters (seeded, so repeatable)."""
-    import random
-    random.seed(seed_value)
-    keystream = ''
-    for _ in range(message_length):
-        keystream += LETTERS[random.randint(0, len(LETTERS) - 1)]
-    return keystream
-
-
-def otp_vigenere(message, seed_value, decrypt=False, LETTERS=LETTERS):
-    """Vigenere encryption with a one-time pad keystream from otp_keygen."""
-    cleaned_text = text_clean(message, LETTERS)
-    keystream = otp_keygen(len(cleaned_text), seed_value, LETTERS)
-    return vigenere(cleaned_text, keystream, decrypt, LETTERS)
-
-
 # ---------------------------------------------------------------- statistics
 def letter_count(text, LETTERS=LETTERS):
-    """A list of how many times each letter of LETTERS appears in text."""
-    cleaned_text = text_clean(text, LETTERS)
-    return [cleaned_text.count(char) for char in LETTERS]
+    """A list of how many times each letter of LETTERS appears in text (case ignored)."""
+    text = text.upper()
+    return [text.count(char) for char in LETTERS]
 
 
 def letter_frequency(text, LETTERS=LETTERS):
     """A list of the proportion of text made up by each letter of LETTERS."""
-    cleaned_text = text_clean(text, LETTERS)
-    if len(cleaned_text) == 0:
+    counts = letter_count(text, LETTERS)
+    total = sum(counts)
+    if total == 0:
         return [0 for _ in LETTERS]
-    return [cleaned_text.count(char) / len(cleaned_text) for char in LETTERS]
-
-
-def chi_squared(text, LETTERS=LETTERS):
-    """Chi-squared score of text against English letter frequencies (lower = more like English)."""
-    cleaned_text = text_clean(text, LETTERS)
-    total = 0
-    for char in LETTERS:
-        actual = cleaned_text.count(char)
-        expected = ENGLISH_FREQUENCIES[LETTERS.find(char)] * len(cleaned_text)
-        total += (expected - actual) ** 2 / expected
-    return total
-
-
-def ioc(text, LETTERS=LETTERS):
-    """Index of coincidence: the sum of n(n - 1) over N(N - 1)."""
-    cleaned_text = text_clean(text, LETTERS)
-    N = len(cleaned_text)
-    if N < 2:
-        return 0
-    total = 0
-    for char in LETTERS:
-        n = cleaned_text.count(char)
-        total += n * (n - 1)
-    return total / (N * (N - 1))
+    return [count / total for count in counts]
 
 
 def text_splitter(text, key_length, LETTERS=LETTERS):
@@ -227,7 +95,7 @@ def text_splitter(text, key_length, LETTERS=LETTERS):
     return [cleaned_text[i::key_length] for i in range(key_length)]
 
 
-# ---------------------------------------------------------------- binary and stream ciphers
+# ---------------------------------------------------------------- binary
 def char_to_binary(char):
     """The 8-bit ASCII binary string for one character, e.g. 'A' -> '01000001'."""
     return f"{ord(char):08b}"
@@ -243,13 +111,8 @@ def binary_to_text(binary):
     return ''.join(chr(int(binary[i:i + 8], 2)) for i in range(0, len(binary), 8))
 
 
-def text_to_integer(message):
-    """The message's 8-bit ASCII codes joined into one integer."""
-    return int(text_to_binary(message), 2)
-
-
 def integer_to_text(number):
-    """Undo text_to_integer."""
+    """Turn an integer back into text, reading its bits as 8-bit ASCII codes."""
     bits = format(number, 'b')
     bits = bits.zfill(-(-len(bits) // 8) * 8)
     return binary_to_text(bits)
@@ -260,76 +123,41 @@ def xor(binary1, binary2):
     return ''.join('0' if a == b else '1' for a, b in zip(binary1, binary2))
 
 
-def get_bit(value, bit_index):
-    return (value >> bit_index) & 1
+# ---------------------------------------------------------------- functions students write
+STUDENT_FUNCTIONS = [
+    'text_clean', 'text_block', 'gcd', 'caesar', 'affine', 'vigenere', 'autokey',
+    'otp_keygen', 'otp_vigenere', 'chi_squared', 'ioc', 'text_to_integer',
+    'get_bit', 'set_bit', 'clear_bit', 'toggle_bit', 'lfsr', 'lfsr8',
+    'kidrsa_keygen', 'kidrsa', 'rsa_keygen', 'rsa',
+]
 
 
-def set_bit(value, bit_index):
-    return value | (1 << bit_index)
+def _write_your_own(name):
+    def missing(*args, **kwargs):
+        raise NotImplementedError(
+            f"{name}() is one of the functions you write yourself in this course, so its code "
+            f"isn't in the book's public toolkit. Define your own {name}() in this notebook "
+            f"(after the import line) and run the cell again."
+        )
+    missing.__name__ = name
+    return missing
 
 
-def clear_bit(value, bit_index):
-    return value & ~(1 << bit_index)
+def _load_solutions():
+    folder = os.environ.get('MACS4200_SOLUTIONS')
+    if folder and folder not in sys.path:
+        sys.path.insert(0, folder)
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.append(here)
+    try:
+        import toolkit_solutions
+    except ImportError:
+        return None
+    return toolkit_solutions
 
 
-def toggle_bit(value, bit_index):
-    return value ^ (1 << bit_index)
-
-
-def lfsr(seed, taps, n, num_bits):
-    """
-    An n-bit LFSR, using this book's convention: bits b(n-1) ... b0 from left to
-    right, b0 is the output bit, every step shifts right, and the XOR of the tapped
-    bits enters on the left as the new b(n-1). Returns the first num_bits output
-    bits as an integer (the first output bit is the most significant).
-    """
-    state = seed
-    output = 0
-    for _ in range(num_bits):
-        output = (output << 1) | get_bit(state, 0)
-        new_bit = 0
-        for t in taps:
-            new_bit ^= get_bit(state, t)
-        state = (state >> 1) | (new_bit << (n - 1))
-    return output
-
-
-def lfsr8(seed, num_bits):
-    """An 8-bit LFSR with taps 4, 3, 2 and 0."""
-    return lfsr(seed, [4, 3, 2, 0], 8, num_bits)
-
-
-# ---------------------------------------------------------------- public key
-def kidrsa_keygen(a, b, a_prime, b_prime):
-    """KidRSA keys from a, b, a', b': returns [[e, n], [d, n]]."""
-    M = a * b - 1
-    e = a_prime * M + a
-    d = b_prime * M + b
-    n = (e * d - 1) // M
-    return [[e, n], [d, n]]
-
-
-def kidrsa(message, key):
-    """KidRSA encrypt/decrypt: (message * key) mod n. Returns False if message >= n or shares a factor with n."""
-    k, n = key
-    if message >= n or gcd(message, n) != 1:
-        return False
-    return (message * k) % n
-
-
-def rsa_keygen(p, q, e=65537):
-    """RSA keys from primes p and q: returns [[e, n], [d, n]], or False if e is not valid."""
-    n = p * q
-    totient = (p - 1) * (q - 1)
-    d = mod_inverse(e, totient)
-    if d is False:
-        return False
-    return [[e, n], [d, n]]
-
-
-def rsa(message, key):
-    """RSA encrypt/decrypt: message ** key mod n. Returns False if message >= n."""
-    k, n = key
-    if message >= n:
-        return False
-    return pow(message, k, n)
+_solutions = _load_solutions()
+for _name in STUDENT_FUNCTIONS:
+    globals()[_name] = getattr(_solutions, _name) if _solutions else _write_your_own(_name)
+del _name
