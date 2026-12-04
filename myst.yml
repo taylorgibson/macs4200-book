@@ -2,11 +2,46 @@
 version: 1
 project:
   id: 13c7e237-f40c-43bc-8508-00268e801699
-  # title: MA/CS 4200: Cryptography
-  # description:
-  # keywords: []
+  title: Cryptography and Computer Programming
+  description: An online textbook for MA/CS 4200 Cryptography at the North Carolina School of Science and Mathematics. Classical and modern ciphers, the mathematics behind them, and how to program them in Python.
+  keywords: [cryptography, ciphers, cryptanalysis, modular arithmetic, Python, NCSSM]
+  license: CC-BY-NC-ND-4.0
   # authors: []
   github: https://github.com/taylorgibson/macs4200-book
+  # Hover tooltips for acronyms, on every page. Only add an acronym that has one
+  # meaning everywhere in the book, and skip two-letter ones (they can match a
+  # block of ciphertext).
+  abbreviations:
+    AES: Advanced Encryption Standard
+    ASCII: American Standard Code for Information Interchange
+    CBC: Cipher Block Chaining mode
+    CSS: Content Scramble System
+    CTR: Counter mode
+    DES: Data Encryption Standard
+    ECB: Electronic Codebook mode
+    ECC: elliptic curve cryptography
+    ECDH: Elliptic Curve Diffie–Hellman
+    ECDSA: Elliptic Curve Digital Signature Algorithm
+    FIPS: Federal Information Processing Standard
+    GCHQ: Government Communications Headquarters (the UK's signals intelligence agency)
+    GCM: Galois/Counter Mode
+    HTTPS: Hypertext Transfer Protocol Secure
+    ISBN: International Standard Book Number
+    LFSR: linear feedback shift register
+    NBS: National Bureau of Standards (now NIST)
+    NIST: National Institute of Standards and Technology
+    NSA: National Security Agency
+    OAEP: Optimal Asymmetric Encryption Padding
+    OTP: one-time pad
+    PKCS: Public-Key Cryptography Standards
+    PRNG: pseudorandom number generator
+    PSS: Probabilistic Signature Scheme
+    ROT: rotation (a Caesar shift)
+    RSA: Rivest–Shamir–Adleman, the initials of its three inventors
+    SHA: Secure Hash Algorithm
+    TLS: Transport Layer Security
+    UTF: Unicode Transformation Format
+    XOR: exclusive or
   # To autogenerate a Table of Contents, run "jupyter book init --write-toc"
 
   toc:
@@ -136,9 +171,10 @@ project:
             - file: chapters/12/3/error-detecting-correcting-codes.ipynb
             - file: chapters/12/4/isbn-numbers.ipynb
             - file: chapters/12/5/hamming-7-4.ipynb
+    - file: chapters/appendix/glossary.md
 
 site:
   template: book-theme
   options:
-  #   favicon: favicon.ico
+    favicon: favicon.png
     logo: ncssm-logo.jpg
