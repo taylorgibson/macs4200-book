@@ -79,7 +79,6 @@ project:
         - file: chapters/07/3/vigenere-cipher.ipynb
         - file: chapters/07/4/autokey-cipher.ipynb
         - file: chapters/07/5/one-time-pad.ipynb
-        - file: chapters/07/6/cipher-machines.ipynb
     - title: "Chapter 8: Polyalphabetic Cryptanalysis"
       children:
         - file: chapters/08/polyalphabetic-cryptanalysis.ipynb
@@ -88,6 +87,7 @@ project:
         - file: chapters/08/3/kasiski-test.ipynb
         - file: chapters/08/4/find-keylength-with-IC.ipynb
         - file: chapters/08/5/determining-keyword.ipynb
+        - file: chapters/08/6/cipher-machines.ipynb
     - title: "Chapter 9: Polygraphic Ciphers"
       children:
         - file: chapters/09/intro-to-polygraphic.ipynb
