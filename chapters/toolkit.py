@@ -1,12 +1,14 @@
 """
 toolkit.py: helper functions shared by the textbook's notebooks.
 
-These match the helpers students use in the course's labs and homework
-(Lab 03, HW 01, HW 02, HW 03, Lab 07), with the same names, arguments and
-output format:
+The book's pages use these to build their examples. They all follow the same
+conventions:
   - encrypting returns uppercase ciphertext in blocks of 5 letters
   - decrypting returns lowercase plaintext with no spaces
   - LETTERS is an optional argument, so the same function works for any alphabet
+
+This file is a reference for reading the book. If a class assignment asks you to
+write a function like one of these, write your own version.
 
 Use them in a notebook with, for example:
     import sys
@@ -16,7 +18,7 @@ Use them in a notebook with, for example:
 
 LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
-# English letter frequencies, A to Z (Wikipedia's rounded values, as used in HW 01)
+# English letter frequencies, A to Z (Wikipedia's rounded values)
 ENGLISH_FREQUENCIES = [0.082, 0.015, 0.028, 0.043, 0.127, 0.022, 0.02, 0.061, 0.07,
                        0.0015, 0.0077, 0.04, 0.024, 0.067, 0.075, 0.019, 0.00095, 0.06,
                        0.063, 0.091, 0.028, 0.0098, 0.024, 0.0015, 0.02, 0.00074]
@@ -242,7 +244,7 @@ def binary_to_text(binary):
 
 
 def text_to_integer(message):
-    """The message's 8-bit ASCII codes joined into one integer (Lab 07)."""
+    """The message's 8-bit ASCII codes joined into one integer."""
     return int(text_to_binary(message), 2)
 
 
@@ -276,7 +278,7 @@ def toggle_bit(value, bit_index):
 
 def lfsr(seed, taps, n, num_bits):
     """
-    An n-bit LFSR, using the course's convention: bits b(n-1) ... b0 from left to
+    An n-bit LFSR, using this book's convention: bits b(n-1) ... b0 from left to
     right, b0 is the output bit, every step shifts right, and the XOR of the tapped
     bits enters on the left as the new b(n-1). Returns the first num_bits output
     bits as an integer (the first output bit is the most significant).
@@ -293,7 +295,7 @@ def lfsr(seed, taps, n, num_bits):
 
 
 def lfsr8(seed, num_bits):
-    """Lab 07's 8-bit LFSR with taps 4, 3, 2 and 0."""
+    """An 8-bit LFSR with taps 4, 3, 2 and 0."""
     return lfsr(seed, [4, 3, 2, 0], 8, num_bits)
 
 
