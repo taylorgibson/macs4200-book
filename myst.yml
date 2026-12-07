@@ -46,7 +46,7 @@ project:
 
   toc:
     - file: frontmatter.ipynb
-    - title: "Chapter 1: Getting Started"
+    - title: "1: Getting Started"
       children:
         - file: chapters/01/introduction.ipynb
         - file: chapters/01/1/warmup.ipynb
@@ -54,13 +54,13 @@ project:
         - file: chapters/01/1/2/intro-cryptanalysis.ipynb
         - file: chapters/01/1/4/formatting.ipynb
         - file: chapters/01/2/types-of-cryptography.ipynb
-    - title: "Chapter 2: Transposition Ciphers"
+    - title: "2: Transposition Ciphers"
       children:
         - file: chapters/02/classical-transposition.ipynb
         - file: chapters/02/1/reverse-cipher.ipynb
         - file: chapters/02/2/railfence-cipher.ipynb
         - file: chapters/02/5/columnar-transposition.ipynb
-    - title: "Chapter 3: Intro to Programming in Python"
+    - title: "3: Intro to Programming in Python"
       children:
         - file: chapters/03/intro-to-jupyter.ipynb
         - file: chapters/03/2/intro-to-python.ipynb
@@ -78,7 +78,7 @@ project:
             - file: chapters/03/3/2/for-loops.ipynb
         - file: chapters/03/4/functions.ipynb
         - file: chapters/03/5/programming-railfence.ipynb
-    - title: "Chapter 4: Substitution Ciphers"
+    - title: "4: Substitution Ciphers"
       children:
         - file: chapters/04/classical-substitution.ipynb
         - file: chapters/04/1/general-substitution.ipynb
@@ -89,7 +89,7 @@ project:
         - file: chapters/04/5/euclidean-algorithm.ipynb
         - file: chapters/04/6/affine-cipher.ipynb
         - file: chapters/04/7/atbash-cipher.ipynb
-    - title: "Chapter 5: Intermediate Python"
+    - title: "5: Intermediate Python"
       children:
         - file: chapters/05/intro-to-intermediate-python.ipynb
         - file: chapters/05/1/python-shortcuts.ipynb
@@ -97,14 +97,14 @@ project:
         - file: chapters/05/3/file-io.ipynb
         - file: chapters/05/4/programming-caesar.ipynb
         - file: chapters/05/5/modules.ipynb
-    - title: "Chapter 6: Monoalphabetic Cryptanalysis"
+    - title: "6: Monoalphabetic Cryptanalysis"
       children:
         - file: chapters/06/intro-to-cryptanalysis.ipynb
         - file: chapters/06/1/brute-force.ipynb
         - file: chapters/06/2/frequency-analysis.ipynb
         - file: chapters/06/3/solving-congruences.ipynb
         - file: chapters/06/4/chi-squared-scoring.ipynb
-    - title: "Chapter 7: Polyalphabetic Ciphers"
+    - title: "7: Polyalphabetic Ciphers"
       children:
         - file: chapters/07/intro-to-polyalphabetic.ipynb
         - file: chapters/07/1/tabula-recta.ipynb
@@ -112,7 +112,7 @@ project:
         - file: chapters/07/3/vigenere-cipher.ipynb
         - file: chapters/07/4/autokey-cipher.ipynb
         - file: chapters/07/5/one-time-pad.ipynb
-    - title: "Chapter 8: Polyalphabetic Cryptanalysis"
+    - title: "8: Polyalphabetic Cryptanalysis"
       children:
         - file: chapters/08/polyalphabetic-cryptanalysis.ipynb
         - file: chapters/08/1/identifying-polyalphabetic.ipynb
@@ -121,12 +121,12 @@ project:
         - file: chapters/08/4/find-keylength-with-IC.ipynb
         - file: chapters/08/5/determining-keyword.ipynb
         - file: chapters/08/6/cipher-machines.ipynb
-    - title: "Chapter 9: Polygraphic Ciphers"
+    - title: "9: Polygraphic Ciphers"
       children:
         - file: chapters/09/intro-to-polygraphic.ipynb
         - file: chapters/09/playfair.ipynb
         - file: chapters/09/hill.ipynb
-    - title: "Chapter 10: Binary Stream Ciphers"
+    - title: "10: Binary Stream Ciphers"
       children:
         - file: chapters/10/intro-to-binary.ipynb
         - file: chapters/10/1/positional-number-systems.ipynb
@@ -137,14 +137,14 @@ project:
         - file: chapters/10/5/lfsr-security.ipynb
         - file: chapters/10/6/lfsr-sum.ipynb
         - file: chapters/10/7/css.ipynb
-    - title: "Chapter 11: Block Ciphers"
+    - title: "11: Block Ciphers"
       children:
         - file: chapters/block-ciphers/1/block-ciphers.ipynb
         - file: chapters/block-ciphers/2/adfgvx.ipynb
         - file: chapters/block-ciphers/3/babyblock.ipynb
         - file: chapters/block-ciphers/4/simplified-aes.ipynb
         - file: chapters/block-ciphers/5/aes.ipynb
-    - title: "Chapter 12: Public Key Cryptography"
+    - title: "12: Public Key Cryptography"
       children:
         - file: chapters/11/intro-to-public-key.ipynb
         - file: chapters/11/4/key-exchange.ipynb
